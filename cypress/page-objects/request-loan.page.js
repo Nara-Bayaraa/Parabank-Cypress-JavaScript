@@ -37,7 +37,7 @@ verifyPageTitleIsVisible() {
   }
 
   verifyLoanRequestProcessedText(expectedText){
-    this.loanRequestProcessedText.should('be.visible', expectedText)
+    this.loanRequestProcessedText.should('be.visible').and('contain.text', expectedText)
   }
   loanProviderName(expectedText){
     this.loanProvider.should('have.text', expectedText)
