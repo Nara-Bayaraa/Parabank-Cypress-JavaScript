@@ -167,7 +167,7 @@ get allRegisterFieldsErrorMessages() {return cy.get('[class="error"]')}
   }
 
   verifyAccountSuccessfullyCreatedMessageIsVisible(expectedText) {
-    this.successfullyRegisterText.should("be.visible", expectedText);
+    this.successfullyRegisterText.should("be.visible").and("contain.text", expectedText);
   }
    verifyErrorMessages(expectedMessages){
     this.allRegisterFieldsErrorMessages
