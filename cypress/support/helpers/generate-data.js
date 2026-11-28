@@ -13,7 +13,7 @@ export const generateUserRegistrationData = () => {
     zipCode: faker.location.zipCode(),
     phone: faker.phone.number("###-###-####"),
     ssn: faker.string.numeric(9),
-    username: ` ${unique}`,
+    username: `${unique}`,
     password,
     confirmPassword: password, 
   };
