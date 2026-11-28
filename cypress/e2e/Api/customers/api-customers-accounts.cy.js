@@ -17,7 +17,8 @@ describe('Get Customer Accounts', () => {
         response.body.forEach((account) => {
           expect(account).to.have.all.keys('id', 'customerId', 'type', 'balance');
           expect(account.customerId).to.eq(customerId);
-          expect(['CHECKING', 'SAVINGS']).to.include(account.type);
+          // api-create-account adds a LOAN account to 12212 earlier in the run.
+          expect(['CHECKING', 'SAVINGS', 'LOAN']).to.include(account.type);
           expect(account.balance).to.be.a('number');
           cy.log(JSON.stringify(response.body));
         });
