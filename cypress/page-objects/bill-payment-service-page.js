@@ -167,7 +167,7 @@ get accountNumberInvalid() {return cy.contains('Please enter a valid number.')}
   }
 
 verifyMismatchErrorIsVisible(expectedMessage){
-    this.accountNumberMismatch.should('be.visible', expectedMessage)
+    this.accountNumberMismatch.should('be.visible').and('contain.text', expectedMessage)
   }
   verifyAccountNumberInvalidErrorIsVisible(){
     this.accountNumberInvalid.should('be.visible')
