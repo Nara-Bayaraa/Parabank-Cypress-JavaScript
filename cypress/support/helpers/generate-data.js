@@ -11,7 +11,7 @@ export const generateUserRegistrationData = () => {
     city: faker.location.city(),
     state: faker.location.state({ abbreviated: true }),
     zipCode: faker.location.zipCode(),
-    phone: faker.phone.number("###-###-####"),
+    phone: `${faker.string.numeric(3)}-${faker.string.numeric(3)}-${faker.string.numeric(4)}`,
     ssn: faker.string.numeric(9),
     username: `${unique}`,
     password,
@@ -31,7 +31,7 @@ const accountNumber = faker.number.int({ min: 10000, max: 99999 });
     city: faker.location.city(),
     state: faker.location.state({ abbreviated: true }),
     zipCode: faker.location.zipCode(),
-    phoneNumber: faker.phone.number("###-###-####"),
+    phoneNumber: `${faker.string.numeric(3)}-${faker.string.numeric(3)}-${faker.string.numeric(4)}`,
     accountNumber,
     verifyAccountNumber: accountNumber,
     amount
