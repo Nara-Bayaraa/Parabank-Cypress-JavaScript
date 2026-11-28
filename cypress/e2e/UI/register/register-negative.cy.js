@@ -20,7 +20,7 @@ describe("User Registration - Negative Test Cases", () => {
   });
 
   it("[REG-NEG-001] Verify registration is not allowed with an existing username", function () {
-    cy.registerUser().then(() => {
+    cy.registerUserWithRetry(5).then(() => {
       cy.get("@registeredUser").then((user) => {
         cy.wrap(user.username).as("username");
         cy.logoutUser();
