@@ -2,6 +2,7 @@ import AccountDetailsPage from '../../../page-objects/account-details.page';
 import AccountOpenedConfirmationPage from '../../../page-objects/account-opened-confirmation.page';
 import AccountServicesMenuPage from '../../../page-objects/account-services-menu.page';
 import OpenNewAccountPage from '../../../page-objects/open-new-account.page';
+import { currentMonthName } from '../../../support/helpers/data-formatters';
 
 describe('Open New Checking Account Functionality', () => {
   let username, password;
@@ -63,7 +64,7 @@ describe('Open New Checking Account Functionality', () => {
   });
   it('[CHECKING-003] Verify filtering transactions by month and type (no debits)', () => {
     cy.selectAccountType('CHECKING');
-    AccountDetailsPage.selectFilters('April', 'Debit');
+    AccountDetailsPage.selectFilters(currentMonthName(), 'Debit');
     AccountDetailsPage.clickGoButton();
     AccountDetailsPage.verifyFilteredResults({ shouldExist: false });
     AccountDetailsPage.verifyNoTransactionsFoundTextIsDisplayed();
@@ -71,7 +72,7 @@ describe('Open New Checking Account Functionality', () => {
 
   it('[CHECKING-004] Verify filtering transactions by month and type (show credit)', () => {
     cy.selectAccountType('CHECKING');
-    AccountDetailsPage.selectFilters('June', 'Credit');
+    AccountDetailsPage.selectFilters(currentMonthName(), 'Credit');
     AccountDetailsPage.clickGoButton();
 
     AccountDetailsPage.getTransactionTableValues(0).then(

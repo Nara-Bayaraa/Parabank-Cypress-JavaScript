@@ -19,3 +19,8 @@ export function buildExpectedAccounts(accountList) {
 export function parseValue(valueStr) {
   return parseFloat(valueStr.replace(/[^0-9.-]+/g, ""));
 }
+
+// A new account only has transactions from the current month.
+export function currentMonthName() {
+  return new Date().toLocaleString("en-US", { month: "long" });
+}
