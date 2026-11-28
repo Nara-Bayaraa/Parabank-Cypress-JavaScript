@@ -122,7 +122,7 @@ class AccountDetailsPage {
   }) {
     if (shouldExist) {
       this.transactionTable.contains(expectedDescription).should("exist");
-      if (amount)
+      if (expectedAmount)
         this.transactionTable.contains(expectedAmount).should("exist");
     } else {
       this.noTransactionsFoundText.should("be.visible");
