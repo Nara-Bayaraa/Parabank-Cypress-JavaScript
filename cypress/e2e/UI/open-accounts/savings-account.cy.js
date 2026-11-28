@@ -13,7 +13,7 @@ describe('Open New Savings Account Functionality', () => {
   let message;
 
   before(() => {
-    cy.registerUser();
+    cy.registerUserWithRetry(5);
     cy.get('@registeredUser').then((user) => {
       username = user.username;
       password = user.password;

@@ -5,7 +5,7 @@ describe("Logout Functionality", () => {
 
   it("[LOGOUT-001] Verify successful logout after registration and redirection to login page", () => {
     cy.visit("/register.htm");
-    cy.registerUser().then(() => {
+    cy.registerUserWithRetry(5).then(() => {
       cy.get("@registeredUser").then((user) => {
         username = user.username;
         password = user.password;

@@ -9,7 +9,7 @@ describe("Open New Default Account Functionality", () => {
     cy.fixture("ui-test-data/messages.json").then((data) => {
       message = data;
     });
-    cy.registerUser();
+    cy.registerUserWithRetry(5);
     cy.get("@registeredUser").then((user) => {
       username = user.username;
       password = user.password;
