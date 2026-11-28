@@ -2,7 +2,7 @@
   "WELCOME_MSG": "Welcome {username}",
   "ACCOUNT_SUCCESSFULLY_CREATED_MSG": "Your account was created successfully. You are now logged in.",
   "ACCOUNT_OPENED_SUCCESS_MSG": "Congratulations, your account is now open.",
-  "TRANSFER_COMFIRMATION": "Transfer Complete!",
+  "TRANSFER_CONFIRMATION": "Transfer Complete!",
   "BILL_PAYMENT_CONFIRMATION": "Bill Payment Complete",
   "PROFILE_UPDATED_CONFIRMATION": "Profile Updated",
   "LOAN_REQUEST_PROCESSED_CONFIRMATION": "Loan Request Processed",

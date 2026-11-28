@@ -40,7 +40,7 @@ describe('Account and Transfer Workflow', () => {
       TransferFundsPage.selectToAccount(checkingAccountNum);
       TransferFundsPage.clickTransferButton();
       TransferFundsPage.verifyTransferConfirmation({
-        expectedMessage: message.TRANSFER_COMFIRMATION,
+        expectedMessage: message.TRANSFER_CONFIRMATION,
         enteringAmount: amount,
         fromAccount: defaultAccountNum,
         toAccount: checkingAccountNum,
@@ -81,7 +81,7 @@ describe('Account and Transfer Workflow', () => {
       toIndex: toIndex,
     }).then(({ fromAccount, toAccount }) => {
       TransferFundsPage.verifyTransferConfirmation({
-        expectedMessage: message.TRANSFER_COMFIRMATION,
+        expectedMessage: message.TRANSFER_CONFIRMATION,
         enteringAmount: decimalAmount,
         fromAccount,
         toAccount,
@@ -98,7 +98,7 @@ describe('Account and Transfer Workflow', () => {
       toIndex: toIndex,
     }).then(({ fromAccount, toAccount }) => {
       TransferFundsPage.verifyTransferConfirmation({
-        expectedMessage: message.TRANSFER_COMFIRMATION,
+        expectedMessage: message.TRANSFER_CONFIRMATION,
         enteringAmount: fractionalAmount,
         fromAccount,
         toAccount,
