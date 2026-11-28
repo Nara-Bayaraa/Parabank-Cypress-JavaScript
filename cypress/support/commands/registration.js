@@ -22,24 +22,30 @@ Cypress.Commands.add("registerUser", (overrides = {}) => {
 });
 
 
-// retries logic on username conflict.
+// ParaBank sometimes rejects a new, unique username or keeps the form
+// open, so any failed attempt is retried with fresh data.
 Cypress.Commands.add('registerUserWithRetry', (maxRetries = 5) => {
-  let tries = 0;
+  let attempt = 1;
   function tryRegister() {
     const userData = generateUserRegistrationData();
     cy.registerUser(userData);
 
-    cy.get('body', { timeout: 5000 }).then($body => {
+    cy.get('body').then(($body) => {
       const text = $body.text();
       if (text.includes('Your account was created successfully. You are now logged in.')) {
         cy.wrap(userData).as('registeredUser');
-      } else if (text.includes('This username already exists') && tries < maxRetries) {
-        tries++;
-        cy.log(`Retrying registration with new user. Attempt #${tries + 1}`);
-        tryRegister(); 
+        return;
       }
+      if (text.includes('Performing security verification')) {
+        throw new Error('Cloudflare bot check blocked registration. Wait 20-30 minutes and run again.');
+      }
+      if (attempt >= maxRetries) {
+        throw new Error(`Registration failed after ${maxRetries} attempts.`);
+      }
+      attempt++;
+      cy.log(`Registration failed, retrying. Attempt #${attempt}`);
+      tryRegister();
     });
   }
   tryRegister();
- 
 });
