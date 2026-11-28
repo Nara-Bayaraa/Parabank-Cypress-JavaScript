@@ -39,13 +39,13 @@ verifyPageTitleIsVisible() {
   verifyLoanRequestProcessedText(expectedText){
     this.loanRequestProcessedText.should('be.visible').and('contain.text', expectedText)
   }
-  loanProviderName(expectedText){
+  verifyLoanProviderName(expectedText){
     this.loanProvider.should('have.text', expectedText)
   }
-  loanRequestedDate(expectedDate){
+  verifyLoanRequestedDate(expectedDate){
     this.loanRequestedDate.should('have.text', expectedDate)
   }
-loanStatus(expectedStatus){
+verifyLoanStatus(expectedStatus){
   this.loanStatus.should('have.text', expectedStatus)
 }
 verifyLoanHasBeenApprovedText(expectedText){
