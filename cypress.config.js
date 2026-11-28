@@ -17,6 +17,17 @@ module.exports = defineConfig({
     },
 
     setupNodeEvents(on, config) {
+      // Reset ParaBank's shared demo data once per run, so john (12212)
+      // and his accounts start from the same state every time.
+      on("before:run", async () => {
+        const apiUrl = config.env.apiUrl.replace(/\/$/, "");
+        const response = await fetch(`${apiUrl}/initializeDB`, {
+          method: "POST",
+        });
+        if (!response.ok) {
+          throw new Error(`initializeDB failed with status ${response.status}`);
+        }
+      });
       return config;
     },
   },
