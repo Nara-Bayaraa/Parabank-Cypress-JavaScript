@@ -19,7 +19,6 @@ Cypress.Commands.add("loginUser", (username, password) => {
   HomePage.typePassword(password);
   HomePage.clickLoginButton();
   cy.log(`The logged username is: ${username}`);
-  cy.log(`The logged password is: ${password}`);
 });
 
 Cypress.Commands.add('logoutUser', () => {

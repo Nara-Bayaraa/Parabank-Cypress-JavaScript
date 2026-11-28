@@ -35,6 +35,5 @@ describe('User Registration -Positive Test Cases', () => {
       successMessage.ACCOUNT_SUCCESSFULLY_CREATED_MSG
     );
     cy.log(`username ${registerData.username}`);
-    cy.log(`password ${registerData.password}`);
   });
 });
