@@ -29,12 +29,13 @@ export function formatMoney(amount) {
   return `$${amount.toFixed(2)}`;
 }
 
-// ParaBank stores a transaction date as midnight UTC of that day.
-export function formatUtcDate(timestamp) {
-  const date = new Date(timestamp);
-  const mm = String(date.getUTCMonth() + 1).padStart(2, "0");
-  const dd = String(date.getUTCDate()).padStart(2, "0");
-  return `${mm}-${dd}-${date.getUTCFullYear()}`;
+// The page shows a new transaction under today's local date. The API
+// timestamp for the same transaction can read as the day before.
+export function formatTodayDate() {
+  const date = new Date();
+  const mm = String(date.getMonth() + 1).padStart(2, "0");
+  const dd = String(date.getDate()).padStart(2, "0");
+  return `${mm}-${dd}-${date.getFullYear()}`;
 }
 
 // A new account has no holds, so available amount equals balance.

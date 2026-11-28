@@ -5,7 +5,7 @@ import OpenNewAccountPage from '../../../page-objects/open-new-account.page';
 import {
   currentMonthName,
   formatMoney,
-  formatUtcDate,
+  formatTodayDate,
 } from '../../../support/helpers/data-formatters';
 
 describe('Open New Savings Account Functionality', () => {
@@ -56,7 +56,7 @@ describe('Open New Savings Account Functionality', () => {
         expect(transactions).to.have.length(1);
         const [openingDeposit] = transactions;
         AccountDetailsPage.verifyTransaction({
-          expectedDate: formatUtcDate(openingDeposit.date),
+          expectedDate: formatTodayDate(),
           expectedDescription: openingDeposit.description,
           expectedCreditAmount: formatMoney(openingDeposit.amount),
         });
@@ -79,7 +79,7 @@ describe('Open New Savings Account Functionality', () => {
 
       cy.getAccountTransactionsFromApi(savingsAccountNumber).then(([openingDeposit]) => {
         AccountDetailsPage.verifyTransaction({
-          expectedDate: formatUtcDate(openingDeposit.date),
+          expectedDate: formatTodayDate(),
           expectedDescription: openingDeposit.description,
           expectedCreditAmount: formatMoney(openingDeposit.amount),
         });
