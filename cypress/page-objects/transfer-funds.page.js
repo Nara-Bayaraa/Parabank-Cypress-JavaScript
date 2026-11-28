@@ -67,8 +67,8 @@ class TransferFundsPage {
   }) {
     this.confirmationMessageTitle.should("have.text", expectedMessage);
     this.amountResult.should("have.text", `$${enteringAmount}`);
-    this.fromAccountIdResult.should("be.visible", fromAccount);
-    this.toAccountIdResult.should('be.visible', toAccount);
+    this.fromAccountIdResult.should("be.visible").and("contain.text", fromAccount);
+    this.toAccountIdResult.should("be.visible").and("contain.text", toAccount);
     cy.contains("See Account Activity for more details.").should("be.visible");
   }
 

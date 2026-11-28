@@ -79,12 +79,13 @@ describe('Account and Transfer Workflow', () => {
       amount: decimalAmount,
       fromIndex: fromIndex,
       toIndex: toIndex,
-    });
-    TransferFundsPage.verifyTransferConfirmation({
-      expectedMessage: message.TRANSFER_COMFIRMATION,
-      enteringAmount: decimalAmount,
-      fromAccount: fromIndex,
-      toAccount: toIndex,
+    }).then(({ fromAccount, toAccount }) => {
+      TransferFundsPage.verifyTransferConfirmation({
+        expectedMessage: message.TRANSFER_COMFIRMATION,
+        enteringAmount: decimalAmount,
+        fromAccount,
+        toAccount,
+      });
     });
   });
 
@@ -95,12 +96,13 @@ describe('Account and Transfer Workflow', () => {
       amount: fractionalAmount,
       fromIndex: fromIndex,
       toIndex: toIndex,
-    });
-    TransferFundsPage.verifyTransferConfirmation({
-      expectedMessage: message.TRANSFER_COMFIRMATION,
-      enteringAmount: fractionalAmount,
-      fromAccount: fromIndex,
-      toAccount: toIndex,
+    }).then(({ fromAccount, toAccount }) => {
+      TransferFundsPage.verifyTransferConfirmation({
+        expectedMessage: message.TRANSFER_COMFIRMATION,
+        enteringAmount: fractionalAmount,
+        fromAccount,
+        toAccount,
+      });
     });
   });
 });
