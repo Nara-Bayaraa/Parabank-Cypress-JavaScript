@@ -49,12 +49,12 @@ describe("User Registration - Negative Test Cases", () => {
     });
   });
 
-  it("[REG--NEG-002 Verify that submitting the registration form with all fields empty displays error messages for each required field", () => {
+  it("[REG-NEG-002] Verify that submitting the registration form with all fields empty displays error messages for each required field", () => {
     RegisterPage.clickRegisterButton();
     RegisterPage.verifyErrorMessages(errorMessage.REGISTER_FORM_FIELDS);
   });
 
-  it("[REG--NEG-003] Verify registration is not allowed when first name is missing", () => {
+  it("[REG-NEG-003] Verify registration is not allowed when first name is missing", () => {
     const registerData = generateUserRegistrationData();
     RegisterPage.typeFirstName(userData.invalid_emptyInput); // empty first name
     RegisterPage.typeLastName(registerData.lastName);
@@ -74,7 +74,7 @@ describe("User Registration - Negative Test Cases", () => {
     );
   });
 
-  it("[REG--NEG-004] Verify registration is not allowed when last name is missing", () => {
+  it("[REG-NEG-004] Verify registration is not allowed when last name is missing", () => {
     const registerData = generateUserRegistrationData();
     RegisterPage.typeFirstName(registerData.firstName);
     RegisterPage.typeLastName(userData.invalid_emptyInput); // empty last name

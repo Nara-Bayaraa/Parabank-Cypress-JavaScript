@@ -22,21 +22,21 @@ describe("Login Functionality - Negative Test Cases", () => {
     cy.visit("/");
   });
 
-  it("[LOGIN-001] Verify an error message is displayed when logging in with an empty username", () => {
+  it("[LOGIN-NEG-001] Verify an error message is displayed when logging in with an empty username", () => {
     cy.loginUser(userData.invalid_emptyUsername, validPassword);
     HomePage.verifyCredentialsErrorMessageIsVisible(
       errorMessage.CREDENTIALS_REQUIRED_ERR_MSG
     );
   });
 
-  it("[LOGIN-002] Verify an error message is displayed when logging in with an empty password", () => {
+  it("[LOGIN-NEG-002] Verify an error message is displayed when logging in with an empty password", () => {
     cy.loginUser(validEmail, userData.invalidUser_emptyPassword);
     HomePage.verifyCredentialsErrorMessageIsVisible(
       errorMessage.CREDENTIALS_REQUIRED_ERR_MSG
     );
   });
 
-  it("[LOGIN-003] Verify an error message is displayed when both username and password fields are empty", () => {
+  it("[LOGIN-NEG-003] Verify an error message is displayed when both username and password fields are empty", () => {
     cy.loginUser(
       userData.invalid_emptyUsername,
       userData.invalid_emptyPassword
@@ -47,7 +47,7 @@ describe("Login Functionality - Negative Test Cases", () => {
   });
 
   // TODO: ParaBank logs in with any wrong password (reproduced by hand 2026-11-23). Un-skip when fixed.
-  it.skip("[LOGIN-004] Verify an error message is displayed when logging in with an incorrect password", () => {
+  it.skip("[LOGIN-NEG-004] Verify an error message is displayed when logging in with an incorrect password", () => {
     cy.loginUser(validEmail, userData.invalid_wrongPassword.password);
     HomePage.verifyCredentialsErrorMessageIsVisible(
       errorMessage.USERNAME_AND_PASSWORD_VERIFICATION_ERR_MSG
