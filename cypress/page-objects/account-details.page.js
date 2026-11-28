@@ -138,8 +138,10 @@ class AccountDetailsPage {
     expectedCreditAmount = "",
   }) {
     if (shouldExist) {
+      // A row hidden by the filter still holds its text, so check it is visible.
       cy.get("#transactionTable tbody tr")
         .eq(rowIndex)
+        .should("be.visible")
         .within(() => {
           // Date
           if (expectedDate)

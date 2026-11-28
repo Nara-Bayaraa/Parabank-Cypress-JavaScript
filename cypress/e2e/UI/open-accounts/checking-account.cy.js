@@ -2,7 +2,11 @@ import AccountDetailsPage from '../../../page-objects/account-details.page';
 import AccountOpenedConfirmationPage from '../../../page-objects/account-opened-confirmation.page';
 import AccountServicesMenuPage from '../../../page-objects/account-services-menu.page';
 import OpenNewAccountPage from '../../../page-objects/open-new-account.page';
-import { currentMonthName } from '../../../support/helpers/data-formatters';
+import {
+  currentMonthName,
+  formatMoney,
+  formatUtcDate,
+} from '../../../support/helpers/data-formatters';
 
 describe('Open New Checking Account Functionality', () => {
   let username, password;
@@ -37,29 +41,25 @@ describe('Open New Checking Account Functionality', () => {
 
   it('[CHECKING-002] Verify correct account details and initial transaction are displayed', () => {
     cy.selectAccountType('CHECKING').then((checkingAccountNumber) => {
-      cy.log('👋New Checking account:', checkingAccountNumber);
       AccountDetailsPage.verifyAccountNumberUrl(checkingAccountNumber);
-      AccountDetailsPage.getBalancesAndAvailableAmount().then(({ balance, available }) => {
+      cy.getAccountFromApi(checkingAccountNumber).then((account) => {
         AccountDetailsPage.verifyAccountDetails(
           checkingAccountNumber,
           'CHECKING',
-          balance,
-          available
+          formatMoney(account.balance),
+          formatMoney(account.balance)
         );
       });
 
-      AccountDetailsPage.getTransactionTableValues(0).then(
-        ({ date, description, debitAmount, creditAmount }) => {
-          AccountDetailsPage.verifyTransaction({
-            shouldExist: true,
-            expectedDate: date,
-            expectedDescription: description,
-            expectedDebitAmount: debitAmount,
-            expectedCreditAmount: creditAmount,
-          });
-          cy.log(`Expected credit amount: ${creditAmount}`);
-        }
-      );
+      cy.getAccountTransactionsFromApi(checkingAccountNumber).then((transactions) => {
+        expect(transactions).to.have.length(1);
+        const [openingDeposit] = transactions;
+        AccountDetailsPage.verifyTransaction({
+          expectedDate: formatUtcDate(openingDeposit.date),
+          expectedDescription: openingDeposit.description,
+          expectedCreditAmount: formatMoney(openingDeposit.amount),
+        });
+      });
     });
   });
   it('[CHECKING-003] Verify filtering transactions by month and type (no debits)', () => {
@@ -71,21 +71,17 @@ describe('Open New Checking Account Functionality', () => {
   });
 
   it('[CHECKING-004] Verify filtering transactions by month and type (show credit)', () => {
-    cy.selectAccountType('CHECKING');
-    AccountDetailsPage.selectFilters(currentMonthName(), 'Credit');
-    AccountDetailsPage.clickGoButton();
+    cy.selectAccountType('CHECKING').then((checkingAccountNumber) => {
+      AccountDetailsPage.selectFilters(currentMonthName(), 'Credit');
+      AccountDetailsPage.clickGoButton();
 
-    AccountDetailsPage.getTransactionTableValues(0).then(
-      ({ date, description, debitAmount, creditAmount }) => {
+      cy.getAccountTransactionsFromApi(checkingAccountNumber).then(([openingDeposit]) => {
         AccountDetailsPage.verifyTransaction({
-          shouldExist: true,
-          expectedDate: date,
-          expectedDescription: description,
-          expectedDebitAmount: debitAmount,
-          expectedCreditAmount: creditAmount,
+          expectedDate: formatUtcDate(openingDeposit.date),
+          expectedDescription: openingDeposit.description,
+          expectedCreditAmount: formatMoney(openingDeposit.amount),
         });
-        cy.log(`credit amount is ${creditAmount}`);
-      }
-    );
+      });
+    });
   });
 });

@@ -1,12 +1,20 @@
 import AccountsOverviewPage from "../../../page-objects/accounts-overview.page";
 import AccountServicesMenuPage from "../../../page-objects/account-services-menu.page";
 import AccountDetailsPage from "../../../page-objects/account-details.page";
-import { buildExpectedAccounts, parseValue  } from '../../../support/helpers/data-formatters';
+import {
+  buildExpectedAccounts,
+  buildExpectedOverviewFromApi,
+  parseValue,
+} from '../../../support/helpers/data-formatters';
 
 describe('Account Overview & New Account Funding', () => {
   let username, password;
+  let message;
 
   before(() => {
+    cy.fixture('ui-test-data/messages.json').then((data) => {
+      message = data;
+    });
  cy.registerUserWithRetry(5);
     cy.get("@registeredUser").then((user) => {
       username = user.username;
@@ -21,27 +29,14 @@ describe('Account Overview & New Account Funding', () => {
 
 it(" [IN-TRANSFER-001] Verify default account values before opening new account", () => {
   AccountsOverviewPage.getAllAccounts().then((accounts) => {
-    const defaultAccountBefore = accounts[0];
+    cy.getCustomerAccountsFromApi(accounts[0].accountNumber).then((apiAccounts) => {
+      const { expectedAccounts, expectedTotal } = buildExpectedOverviewFromApi(apiAccounts);
 
-      AccountsOverviewPage.getTotalValue().then((expectedTotal) => {
-      AccountsOverviewPage.getDisclaimer().then((expectedDisclaimer) => {
-        const defaultAccountBeforeBalance = parseValue(defaultAccountBefore.balance);
-        const defaultAccountBeforeAvailableAmount = parseValue(defaultAccountBefore.availableAmount);
-
-        const expectedAccounts = buildExpectedAccounts([
-          {
-            accountNumber: defaultAccountBefore,
-            balance: defaultAccountBeforeBalance,
-            availableAmount: defaultAccountBeforeAvailableAmount,
-          }
-        ]);
-
-        AccountsOverviewPage.verifyAccountOverviewDetails(
-          expectedAccounts,
-          expectedTotal,
-          expectedDisclaimer
-        );
-      });
+      AccountsOverviewPage.verifyAccountOverviewDetails(
+        expectedAccounts,
+        expectedTotal,
+        message.ACCOUNT_BALANCE_DISCLAIMER
+      );
     });
   });
 });

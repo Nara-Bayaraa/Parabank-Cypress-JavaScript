@@ -22,3 +22,34 @@ cy.wait(1000)
 return AccountDetailsPage.getAccountNumber();
 });
 
+
+// cy.request, not cy.api: cy.api swaps the app page for its API view,
+// which breaks the UI steps that come after it in the same test.
+const apiUrl = () => Cypress.env("apiUrl").replace(/\/$/, "");
+const jsonHeaders = { Accept: "application/json" };
+
+Cypress.Commands.add("getAccountFromApi", (accountNumber) => {
+  return cy
+    .request({ url: `${apiUrl()}/accounts/${accountNumber}`, headers: jsonHeaders })
+    .its("body");
+});
+
+Cypress.Commands.add("getAccountTransactionsFromApi", (accountNumber) => {
+  return cy
+    .request({
+      url: `${apiUrl()}/accounts/${accountNumber}/transactions`,
+      headers: jsonHeaders,
+    })
+    .its("body");
+});
+
+Cypress.Commands.add("getCustomerAccountsFromApi", (accountNumber) => {
+  return cy.getAccountFromApi(accountNumber).then((account) => {
+    return cy
+      .request({
+        url: `${apiUrl()}/customers/${account.customerId}/accounts`,
+        headers: jsonHeaders,
+      })
+      .its("body");
+  });
+});

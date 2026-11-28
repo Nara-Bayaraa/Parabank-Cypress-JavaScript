@@ -2,7 +2,11 @@ import AccountDetailsPage from '../../../page-objects/account-details.page';
 import AccountOpenedConfirmationPage from '../../../page-objects/account-opened-confirmation.page';
 import AccountServicesMenuPage from '../../../page-objects/account-services-menu.page';
 import OpenNewAccountPage from '../../../page-objects/open-new-account.page';
-import { currentMonthName } from '../../../support/helpers/data-formatters';
+import {
+  currentMonthName,
+  formatMoney,
+  formatUtcDate,
+} from '../../../support/helpers/data-formatters';
 
 describe('Open New Savings Account Functionality', () => {
   let username;
@@ -38,29 +42,26 @@ describe('Open New Savings Account Functionality', () => {
 
   it('[SAVINGS-002] Verify correct account details and initial transaction are displayed', () => {
     cy.selectAccountType('SAVINGS').then((savingsAccountNumber) => {
-      cy.log('👋New Saving account:', savingsAccountNumber);
       AccountDetailsPage.verifyAccountNumberUrl(savingsAccountNumber);
-      AccountDetailsPage.getBalancesAndAvailableAmount().then(({ balance, available }) => {
+      cy.getAccountFromApi(savingsAccountNumber).then((account) => {
         AccountDetailsPage.verifyAccountDetails(
           savingsAccountNumber,
           'SAVINGS',
-          balance,
-          available
+          formatMoney(account.balance),
+          formatMoney(account.balance)
         );
       });
-    });
-    AccountDetailsPage.getTransactionTableValues(0).then(
-      ({ date, description, debitAmount, creditAmount }) => {
+
+      cy.getAccountTransactionsFromApi(savingsAccountNumber).then((transactions) => {
+        expect(transactions).to.have.length(1);
+        const [openingDeposit] = transactions;
         AccountDetailsPage.verifyTransaction({
-          shouldExist: true,
-          expectedDate: date,
-          expectedDescription: description,
-          expectedDebitAmount: debitAmount,
-          expectedCreditAmount: creditAmount,
+          expectedDate: formatUtcDate(openingDeposit.date),
+          expectedDescription: openingDeposit.description,
+          expectedCreditAmount: formatMoney(openingDeposit.amount),
         });
-        cy.log(`credit amount is ${creditAmount}`);
-      }
-    );
+      });
+    });
   });
 
   it('[SAVINGS-003] Verify filtering transactions by month and type (no debits)', () => {
@@ -72,20 +73,17 @@ describe('Open New Savings Account Functionality', () => {
   });
 
   it('[SAVINGS-004] Verify filtering transactions by month and type (show credit)', () => {
-    cy.selectAccountType('SAVINGS');
-    AccountDetailsPage.selectFilters(currentMonthName(), 'Credit');
-    AccountDetailsPage.clickGoButton();
+    cy.selectAccountType('SAVINGS').then((savingsAccountNumber) => {
+      AccountDetailsPage.selectFilters(currentMonthName(), 'Credit');
+      AccountDetailsPage.clickGoButton();
 
-    AccountDetailsPage.getTransactionTableValues(0).then(
-      ({ date, description, debitAmount, creditAmount }) => {
+      cy.getAccountTransactionsFromApi(savingsAccountNumber).then(([openingDeposit]) => {
         AccountDetailsPage.verifyTransaction({
-          expectedDate: date,
-          expectedDescription: description,
-          expectedDebitAmount: debitAmount,
-          expectedCreditAmount: creditAmount,
+          expectedDate: formatUtcDate(openingDeposit.date),
+          expectedDescription: openingDeposit.description,
+          expectedCreditAmount: formatMoney(openingDeposit.amount),
         });
-        cy.log(`credit amount is ${creditAmount}`);
-      }
-    );
+      });
+    });
   });
 });

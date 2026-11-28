@@ -1,9 +1,14 @@
 import AccountsOverviewPage from "../../../page-objects/accounts-overview.page";
+import { buildExpectedOverviewFromApi } from "../../../support/helpers/data-formatters";
 
 describe("Open New Default Account Functionality", () => {
   let username, password;
+  let message;
 
   before(() => {
+    cy.fixture("ui-test-data/messages.json").then((data) => {
+      message = data;
+    });
     cy.registerUser();
     cy.get("@registeredUser").then((user) => {
       username = user.username;
@@ -20,24 +25,15 @@ describe("Open New Default Account Functionality", () => {
     AccountsOverviewPage.verifyAccountOverviewPageTitle();
     AccountsOverviewPage.verifyOverviewTableHeadersDisplayed();
 
-    AccountsOverviewPage.getAllAccountOverviewTableValues().then((account) => {
-    const defaultAccount = account[0]
+    AccountsOverviewPage.getAllAccounts().then((accounts) => {
+      cy.getCustomerAccountsFromApi(accounts[0].accountNumber).then((apiAccounts) => {
+        const { expectedAccounts, expectedTotal } = buildExpectedOverviewFromApi(apiAccounts);
 
-      AccountsOverviewPage.getTotalValue().then((expectedTotal) => {
-        AccountsOverviewPage.getDisclaimer().then((expectedDisclaimer) => {
-
-          const expectedAccounts = [ {
-            accountNumber: defaultAccount.accountNumber,
-            balance: defaultAccount.balance,
-            availableAmount: defaultAccount.availableAmount,
-          } ]
-
-          AccountsOverviewPage.verifyAccountOverviewDetails(
-            expectedAccounts,
-            expectedTotal,
-            expectedDisclaimer
-          );
-        });
+        AccountsOverviewPage.verifyAccountOverviewDetails(
+          expectedAccounts,
+          expectedTotal,
+          message.ACCOUNT_BALANCE_DISCLAIMER
+        );
       });
     });
   });

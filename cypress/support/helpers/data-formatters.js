@@ -24,3 +24,26 @@ export function parseValue(valueStr) {
 export function currentMonthName() {
   return new Date().toLocaleString("en-US", { month: "long" });
 }
+
+export function formatMoney(amount) {
+  return `$${amount.toFixed(2)}`;
+}
+
+// ParaBank stores a transaction date as midnight UTC of that day.
+export function formatUtcDate(timestamp) {
+  const date = new Date(timestamp);
+  const mm = String(date.getUTCMonth() + 1).padStart(2, "0");
+  const dd = String(date.getUTCDate()).padStart(2, "0");
+  return `${mm}-${dd}-${date.getUTCFullYear()}`;
+}
+
+// A new account has no holds, so available amount equals balance.
+export function buildExpectedOverviewFromApi(apiAccounts) {
+  const expectedAccounts = apiAccounts.map((account) => ({
+    accountNumber: String(account.id),
+    balance: formatMoney(account.balance),
+    availableAmount: formatMoney(account.balance),
+  }));
+  const total = apiAccounts.reduce((sum, account) => sum + account.balance, 0);
+  return { expectedAccounts, expectedTotal: formatMoney(total) };
+}
