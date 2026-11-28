@@ -6,7 +6,7 @@ Live application under test: https://parabank.parasoft.com/parabank/
 
 ## Why this project
 
-I built this framework to demonstrate full stack QA automation skills on a real banking application. It validates complete user journeys from registration through fund transfers in the UI, while independently verifying the underlying REST APIs with schema level contract testing. The same banking flows are covered from two angles, mirroring how mature QA teams structure their suites in production.
+I built this framework to demonstrate full stack QA automation skills on a real banking application. It validates complete user journeys from registration through fund transfers in the UI, while independently verifying the underlying REST APIs. UI tests also check what the page shows against the API, so a test can't pass by comparing the page with itself. The same banking flows are covered from two angles, mirroring how mature QA teams structure their suites in production.
 
 ## Tech stack
 
@@ -14,7 +14,7 @@ I built this framework to demonstrate full stack QA automation skills on a real 
 | --- | --- | --- |
 | Cypress | 14.4 | UI and API test framework |
 | JavaScript | ES2022 | Programming language |
-| Node.js | 18+ | JavaScript runtime |
+| Node.js | 20+ | JavaScript runtime (CI uses Node 20) |
 | AJV | 8.17 | JSON schema validation |
 | Faker.js | 9.8 | Dynamic test data generation |
 | cypress-plugin-api | 2.11 | API request UI rendering |
@@ -26,7 +26,8 @@ I built this framework to demonstrate full stack QA automation skills on a real 
 
 - End to end UI automation with Cypress
 - REST API automation with full CRUD coverage
-- JSON schema validation using AJV for contract testing
+- JSON schema validation using AJV for the positions API
+- UI values verified against the REST API
 - Page Object Model with 12 page objects
 - Custom Cypress commands for reusable flows
 - Session caching with `cy.session` for faster test runs
@@ -39,7 +40,7 @@ I built this framework to demonstrate full stack QA automation skills on a real 
 
 **UI flows.** User registration, login positive and negative, open checking and savings accounts, fund transfers with balance verification, bill payments, loan applications, transaction search and filtering, contact information updates.
 
-**API flows.** Account CRUD operations, customer data retrieval and updates, deposit and transaction endpoints, loan request API, position trading buy and view, database initialization and cleanup, JSON schema validation on every response.
+**API flows.** Account CRUD operations, customer data retrieval and updates, deposit and transaction endpoints, loan request API, position trading buy and view, with JSON schema validation on the buy position response.
 
 **Why both UI and API.** UI tests confirm the user can complete a journey. API tests confirm the underlying contract is solid even when the UI changes. Together they catch bugs neither layer alone would find.
 
@@ -51,7 +52,7 @@ The framework follows separation of concerns with five core layers.
 
 **Custom commands layer.** Multi step flows like login, registration, and account creation live as reusable Cypress commands, keeping test files focused on assertions.
 
-**Schemas layer.** JSON schemas in `cypress/fixtures/schemas/` validate every API response shape. AJV catches structural regressions that status code checks alone would miss.
+**Schemas layer.** JSON schemas live in `cypress/fixtures/schemas/`. The buy position response is validated with AJV today. The other schemas are written and will be wired into their API tests next.
 
 **Helpers layer.** Faker.js data generators, formatters, and schema utilities for clean test data management.
 
@@ -63,7 +64,7 @@ The framework follows separation of concerns with five core layers.
 
 **Custom commands.** Reusable flows like `cy.uiLogin()`, `cy.registerUser()`, and `cy.getAccountBalances()` hide multi step interactions behind a clean API.
 
-**Schema first API testing.** Every API response is validated against a JSON schema, catching contract drift before it reaches production.
+**UI checked against the API.** Account details, transactions and the accounts overview are compared with what the ParaBank REST API returns, instead of with values read from the same page.
 
 **Dynamic test data.** Registration uses freshly generated Faker.js data on every run, with retry logic for username conflicts on the shared demo environment.
 
@@ -77,7 +78,6 @@ cypress/
 │   ├── Api/
 │   │   ├── accounts/
 │   │   ├── customers/
-│   │   ├── database/
 │   │   ├── loans/
 │   │   ├── positions/
 │   │   └── transactions/
@@ -96,13 +96,12 @@ cypress/
 ├── page-objects/
 └── support/
     ├── commands/
-    ├── helpers/
-    └── utils.js
+    └── helpers/
 ```
 
 ## How to run
 
-**Prerequisites:** Node.js 18 or higher, npm 9 or higher, Google Chrome installed.
+**Prerequisites:** Node.js 20 or higher, npm 9 or higher, Google Chrome installed.
 
 Clone the repo:
 
@@ -149,28 +148,30 @@ npx cypress run --spec "cypress/e2e/UI/login/login.positive.cy.js" --browser chr
 
 ## Reports
 
-Reports are generated automatically after each run using Mochawesome.
+Reports are generated automatically after each run using Mochawesome, one HTML and one JSON file per spec.
 
 | Report | Path |
 | --- | --- |
-| HTML report | `cypress/reports/index.html` |
+| HTML reports | `cypress/results/mochawesome/` |
 | Failure screenshots | `cypress/screenshots/` |
-| Video recordings | `cypress/videos/` |
 
-Open `cypress/reports/index.html` in your browser to view the full report.
+Open any `mochawesome_*.html` file in `cypress/results/mochawesome/` to view that spec's report.
 
 ## Custom commands reference
 
 | Command | Description |
 | --- | --- |
-| `cy.uiLogin(username, password)` | Login via UI with session caching |
+| `cy.uiLogin(username, password)` | Login via UI with session caching (defaults to john/demo) |
 | `cy.loginUser(username, password)` | Direct UI login without session cache |
 | `cy.logoutUser()` | Click logout |
 | `cy.apiLogin(username, password)` | Login via API |
 | `cy.registerUser(overrides)` | Register a new user with generated data |
 | `cy.registerUserWithRetry(maxRetries)` | Register with retry on username conflict |
 | `cy.getAccountBalances()` | Get current and available balance |
-| `cy.selectAccountType(accountType)` | Select CHECKING or SAVINGS |
+| `cy.selectAccountType(accountType)` | Open a new CHECKING or SAVINGS account |
+| `cy.getAccountFromApi(accountNumber)` | Get one account from the REST API |
+| `cy.getAccountTransactionsFromApi(accountNumber)` | Get an account's transactions from the REST API |
+| `cy.getCustomerAccountsFromApi(accountNumber)` | Get all accounts of the customer who owns this account |
 
 ## Configuration
 
@@ -178,12 +179,15 @@ The main configuration lives in `cypress.config.js`.
 
 ```js
 baseUrl: 'https://parabank.parasoft.com/parabank/'
-apiBaseUrl: 'https://parabank.parasoft.com/parabank/services/bank/'
+env: { apiUrl: 'https://parabank.parasoft.com/parabank/services/bank/' }
 viewportWidth: 1920
 viewportHeight: 1080
 defaultCommandTimeout: 10000
+retries: { runMode: 1, openMode: 0 }
 pageLoadTimeout: 120000
 ```
+
+Before every `cypress run`, a `before:run` hook calls ParaBank's `initializeDB` once, so the demo customer and his accounts start from the same state on every run.
 
 ## Test data management
 
