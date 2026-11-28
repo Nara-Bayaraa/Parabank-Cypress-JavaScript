@@ -4,7 +4,7 @@
     "reporterEnabled": "mochawesome",
     "mochawesomeReporterOptions": {
       "reportDir": "cypress/results/mochawesome",
-      "quite": true,
+      "quiet": true,
       "overwrite": false,
       "html": true,
       "json": true

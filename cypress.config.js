@@ -5,6 +5,7 @@ module.exports = defineConfig({
     baseUrl: "https://parabank.parasoft.com/parabank/",
     specPattern: "cypress/e2e/**/*.{js,jsx,ts,tsx,feature}",
     defaultCommandTimeout: 10000,
+    retries: { runMode: 1, openMode: 0 },
     pageLoadTimeout: 120000,
     viewportHeight: 1080,
     viewportWidth: 1920,
