@@ -158,8 +158,8 @@ get allRegisterFieldsErrorMessages() {return cy.get('[class="error"]')}
     this.firstNameRequiredText.should("be.visible").and("contain.text", expectedText);
   }
 
-  verifyLastNameRequiredMessageIsVisible() {
-    this.lastNameRequiredText.should("be.visible");
+  verifyLastNameRequiredMessageIsVisible(expectedText) {
+    this.lastNameRequiredText.should("be.visible").and("contain.text", expectedText);
   }
 
     verifyWelcomeMessageIsVisible(expectedText) {
