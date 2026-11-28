@@ -30,14 +30,6 @@ class AccountsOverviewPage {
     return cy.get('#accountTable tbody tr:first-child td a');
   }
 
-  verifyDefaultAccountNumber(expectedDefaultNumber) {
-    this.accountNumber
-      .should("be.visible")
-      .and("contain.text", expectedDefaultNumber)
-      .and("have.attr", "href")
-      .and("match", /activity\.htm\?id=\d+/);
-  }
-
   verifyAccountOverviewPageTitle() {
     this.accountOverviewTitle.should("be.visible");
   }

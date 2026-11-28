@@ -19,7 +19,6 @@ describe('Account and Transfer Workflow', () => {
 
   it('[TRANSFER-001] Verify transferring money to existing account and sees a confirmation', () => {
     cy.registerUserWithRetry(5);
-    cy.get('@registeredUser').then((user) => {});
     cy.selectAccountType('CHECKING');
     AccountServicesMenuPage.clickAccountOverviewLink();
     // Get initial balances for both accounts
