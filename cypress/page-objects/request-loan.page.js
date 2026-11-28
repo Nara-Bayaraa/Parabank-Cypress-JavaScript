@@ -49,7 +49,7 @@ loanStatus(expectedStatus){
   this.loanStatus.should('have.text', expectedStatus)
 }
 verifyLoanHasBeenApprovedText(expectedText){
-  this.loanApprovedText.should('be.visible', expectedText)
+  this.loanApprovedText.should('be.visible').and('contain.text', expectedText)
 }
 }
 export default new RequestLoanPage();
