@@ -3,6 +3,9 @@ class FindTransactionsPage {
     return cy.contains("Find Transactions");
   }
 
+  get accountDropdown() {
+    return cy.get("#accountId");
+  }
   get findTransactionByDate() {
     return cy.get('[id="transactionDate"]');
   }
@@ -31,6 +34,9 @@ class FindTransactionsPage {
   }
   clickFindTransactionByDateButton() {
     this.findTransactionByDateButton.click();
+  }
+  selectAccount(accountNumber) {
+    this.accountDropdown.select(accountNumber);
   }
   enterAmount(expectedAmount) {
     this.findByAmountField.type(expectedAmount);
