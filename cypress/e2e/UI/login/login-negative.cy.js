@@ -23,7 +23,7 @@ describe("Login Functionality - Negative Test Cases", () => {
   });
 
   it("[LOGIN-NEG-001] Verify an error message is displayed when logging in with an empty username", () => {
-    cy.loginUser(userData.invalid_emptyUsername, validPassword);
+    cy.loginUser(userData.invalid_emptyUsername.username, validPassword);
     HomePage.verifyCredentialsErrorMessageIsVisible(
       errorMessage.CREDENTIALS_REQUIRED_ERR_MSG
     );
@@ -38,8 +38,8 @@ describe("Login Functionality - Negative Test Cases", () => {
 
   it("[LOGIN-NEG-003] Verify an error message is displayed when both username and password fields are empty", () => {
     cy.loginUser(
-      userData.invalid_emptyUsername,
-      userData.invalid_emptyPassword
+      userData.invalid_emptyUsername.username,
+      userData.invalid_emptyPassword.password
     );
     HomePage.verifyCredentialsErrorMessageIsVisible(
       errorMessage.CREDENTIALS_REQUIRED_ERR_MSG
