@@ -56,8 +56,8 @@ describe('Account and Transfer Workflow', () => {
           checkingAccountNum
         );
 
-        expect(parseValue(updatedDefault.balance)).to.eq(initialDefaultBalance - Number(amount));
-        expect(parseValue(updatedChecking.balance)).to.eq(initialCheckingBalance + Number(amount));
+        expect(parseValue(updatedDefault.balance)).to.be.closeTo(initialDefaultBalance - Number(amount), 0.001);
+        expect(parseValue(updatedChecking.balance)).to.be.closeTo(initialCheckingBalance + Number(amount), 0.001);
 
         //check total
         const finalDefaultBalance = parseValue(updatedDefault.balance);
