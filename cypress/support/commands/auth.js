@@ -14,7 +14,6 @@ Cypress.Commands.add('uiLogin', (username = 'john', password = 'demo') => {
 
 Cypress.Commands.add("loginUser", (username, password) => {
   cy.visit("/index.htm");
-  cy.wait(1500);
   HomePage.typeUserName(username);
   HomePage.typePassword(password);
   HomePage.clickLoginButton();
