@@ -7,6 +7,10 @@ Cypress.Commands.add('uiLogin', (username = 'john', password = 'demo') => {
     HomePage.typeUserName(username);
     HomePage.typePassword(password); 
     HomePage.clickLoginButton();
+}, {
+  validate() {
+    cy.request('/overview.htm').its('body').should('include', 'Log Out');
+  },
 });
   cy.visit("/overview.htm");
 });
