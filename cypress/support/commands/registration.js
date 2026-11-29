@@ -17,7 +17,6 @@ Cypress.Commands.add("registerUser", (overrides = {}) => {
   RegisterPage.typePassword(registerData.password);
   RegisterPage.typeConfirmPassword(registerData.confirmPassword);
   RegisterPage.clickRegisterButton();
-  cy.wrap(registerData).as("registeredUser");
    
 });
 
