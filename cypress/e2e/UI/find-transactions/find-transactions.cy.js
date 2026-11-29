@@ -10,6 +10,7 @@ describe("Find Transactions Functionality", () => {
   cy.uiLogin();
       AccountServicesMenuPage.clickTransferFundsLink();
       TransferFundsPage.transferFunds({ amount, fromIndex: 0, toIndex: 0 });
+      TransferFundsPage.confirmationMessageTitle.should("be.visible");
     
   });
 
