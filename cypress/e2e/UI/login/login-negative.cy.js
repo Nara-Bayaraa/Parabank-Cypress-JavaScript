@@ -30,7 +30,7 @@ describe("Login Functionality - Negative Test Cases", () => {
   });
 
   it("[LOGIN-NEG-002] Verify an error message is displayed when logging in with an empty password", () => {
-    cy.loginUser(validEmail, userData.invalidUser_emptyPassword);
+    cy.loginUser(validEmail, userData.invalid_emptyPassword.password);
     HomePage.verifyCredentialsErrorMessageIsVisible(
       errorMessage.CREDENTIALS_REQUIRED_ERR_MSG
     );
