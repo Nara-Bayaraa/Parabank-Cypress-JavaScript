@@ -18,7 +18,6 @@ Cypress.Commands.add("selectAccountType", (accountType) => {
   AccountServicesMenuPage.clickOpenNewAccountLink();
   OpenNewAccountPage.selectAccountType(accountType);
   AccountOpenedConfirmationPage.clickAccountNumberLink();
-cy.wait(1000)
 return AccountDetailsPage.getAccountNumber();
 });
 
