@@ -45,7 +45,7 @@ class AccountDetailsPage {
 
 
   getAccountNumber() {
-    this.accountNumber.invoke("text").then((text) => text.trim());
+    return this.accountNumber.invoke("text").then((text) => text.trim());
   }
 
   getBalancesAndAvailableAmount() {
