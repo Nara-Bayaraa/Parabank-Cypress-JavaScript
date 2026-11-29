@@ -1,5 +1,5 @@
 describe('Deposit API', () => {
-  const apiUrl = `${Cypress.env('apiUrl')}`;
+  const apiUrl = Cypress.env('apiUrl').replace(/\/$/, '');
   const headers = { Accept: 'application/json' };
 
   context('POST /deposit', () => {
