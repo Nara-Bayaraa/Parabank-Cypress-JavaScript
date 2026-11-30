@@ -25,8 +25,6 @@ jobs:
           key: cypress-${{ runner.os }}-${{ hashFiles('**/package-lock.json') }}
       - run: npm ci
       - run: npm run cy:run
-      - run: npm run report:merge
-      - run: npm run report:html
       - uses: actions/upload-artifact@v4
         if: always()
         with:
