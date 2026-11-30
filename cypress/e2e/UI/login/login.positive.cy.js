@@ -20,7 +20,6 @@ describe("Login Functionality - Positive Test Cases", () => {
 
   it("[LOGIN-001] Verify successful login after registration with valid credentials", () => {
     cy.log(`username ${username}`);
-    cy.log(`password ${password}`);
     HomePage.typeUserName(username);
     HomePage.typePassword(password);
     HomePage.clickLoginButton();
