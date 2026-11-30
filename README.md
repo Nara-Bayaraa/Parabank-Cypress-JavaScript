@@ -195,6 +195,31 @@ Registration data and bill payment information are generated fresh on every run 
 
 Static test data such as expected error messages and reusable credentials live in `cypress/fixtures/ui-test-data/`. JSON schemas for API contract validation live in `cypress/fixtures/schemas/`.
 
+## Known issues and roadmap
+
+This suite runs against the public ParaBank demo. Other users share and reset that server, so some failures come from the environment, not the tests. These are the open items I'm tracking, highest priority first.
+
+### Environment
+
+- **Shared public server.** Registration sometimes reports "This username already exists" for a new unique username, and Cloudflare shows a bot check after many runs. Next step: run ParaBank locally in Docker and point `baseUrl` and `apiUrl` at it through an environment setting.
+- **Loan API returns an internal error (seen 2026-11-30).** The server's loan provider is set to Web Service, and `POST /requestLoan` returns an HTML error page even for valid data. `api-request-loan.cy.js` fails until the server recovers.
+- **Loan response keys.** The same test expects exactly 4 response keys. Older runs also returned `message`. Once the endpoint works again, I'll check when `message` appears before choosing between `include.all.keys` and changing the test data.
+- **CI** runs the full suite against the public server, so a red build can come from the server, not the code.
+
+### Test design
+
+- Customer and account IDs (12212, 12345, 12678, 13344) are hardcoded across specs. Next step: one config source, or create the data in `before()`.
+- Two tests depend on another test running first: LOGOUT-002 on LOGOUT-001, and the customer update GET on the POST.
+- Only the `position` JSON schema is used in tests. The other schema files are not wired in yet.
+- Some negative API tests accept several status codes (`[400, 404, 500]`), and the positions test can pass on an empty array.
+- Some selectors are generic (`[type="submit"]`) or XPath. Next step: replace them and drop `cypress-xpath`.
+- `api-request-loan.cy.js` builds its URL with a double slash.
+
+### Tooling
+
+- `eslint.config.mjs` uses `eslint-plugin-mocha`, but `eslint` and `eslint-plugin-cypress` are not in devDependencies yet, and there is no `lint` script.
+- CI sets `CYPRESS_username` and `CYPRESS_password`, but the code doesn't read them yet. The demo login is in `cypress/support/commands/auth.js`.
+
 ## Author
 
 Nara Bayaraa, QA Automation Engineer based in Chicago, IL
