@@ -13,6 +13,7 @@ describe("Login Functionality - Positive Test Cases", () => {
       cy.logoutUser();
     });
   });
+
   beforeEach(() => {
     cy.visit("/");
   });
