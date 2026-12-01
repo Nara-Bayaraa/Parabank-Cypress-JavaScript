@@ -5,7 +5,7 @@
   "scripts": {
     "cy:open": "cypress open",
     "test:all": "cypress run --browser chrome",
-    "cy:run": "cypress run --browser chrome"
+    "cy:run": "cypress run"
   },
   "keywords": [],
   "author": "Narmandakh Bayaraa",
