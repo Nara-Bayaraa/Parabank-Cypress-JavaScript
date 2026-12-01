@@ -1,12 +1,12 @@
-import AccountServicesMenuPage from "../../../page-objects/account-services-menu.page";
-import BillPaymentServicePage from "../../../page-objects/bill-payment-service-page";
-import { generateBillPaymentsData } from "../../../support/helpers/generate-data";
+import AccountServicesMenuPage from '../../../page-objects/account-services-menu.page';
+import BillPaymentServicePage from '../../../page-objects/bill-payment-service-page';
+import { generateBillPaymentsData } from '../../../support/helpers/generate-data';
 
-describe("Bill Payment Functionality Negative Test Cases", () => {
+describe('Bill Payment Functionality Negative Test Cases', () => {
   let errorMessage;
-  
+
   before(() => {
-    cy.fixture("ui-test-data/error-messages.json").then((data) => {
+    cy.fixture('ui-test-data/error-messages.json').then((data) => {
       errorMessage = data;
     });
   });
@@ -14,16 +14,14 @@ describe("Bill Payment Functionality Negative Test Cases", () => {
     cy.uiLogin();
   });
 
-  it("[PAYMENT-NEG-001] Should display validation errors when required fields are empty", () => {
+  it('[PAYMENT-NEG-001] Should display validation errors when required fields are empty', () => {
     AccountServicesMenuPage.clickPayBillLink();
     BillPaymentServicePage.verifyBillPaymentServiceTitleIsVisible();
     BillPaymentServicePage.clickSendPaymentButton();
-    BillPaymentServicePage.verifyErrorMessages(
-      errorMessage.BILL_PAYMENT_FORM_FIELDS
-    );
+    BillPaymentServicePage.verifyErrorMessages(errorMessage.BILL_PAYMENT_FORM_FIELDS);
   });
 
-  it("[PAYMENT-NEG-002] Verifies error message display for mismatched account number", () => {
+  it('[PAYMENT-NEG-002] Verifies error message display for mismatched account number', () => {
     AccountServicesMenuPage.clickPayBillLink();
     BillPaymentServicePage.verifyBillPaymentServiceTitleIsVisible();
 
@@ -35,12 +33,10 @@ describe("Bill Payment Functionality Negative Test Cases", () => {
     BillPaymentServicePage.typeZipCode(billPayData.zipCode);
     BillPaymentServicePage.typePhoneNumber(billPayData.phoneNumber);
     BillPaymentServicePage.typeAccountNumber(billPayData.accountNumber);
-    BillPaymentServicePage.typeVerifyAccountNumber("99999");
+    BillPaymentServicePage.typeVerifyAccountNumber('99999');
     BillPaymentServicePage.typeAmount(billPayData.amount);
 
     BillPaymentServicePage.clickSendPaymentButton();
-    BillPaymentServicePage.verifyMismatchErrorIsVisible(
-      errorMessage.ACCOUNT_MISMATCH
-    );
+    BillPaymentServicePage.verifyMismatchErrorIsVisible(errorMessage.ACCOUNT_MISMATCH);
   });
 });

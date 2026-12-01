@@ -1,5 +1,3 @@
-
-
 // Formats an account object into  expected shape
 export function buildExpectedAccount(account, balance, availableAmount) {
   return {
@@ -17,12 +15,12 @@ export function buildExpectedAccounts(accountList) {
 
 //string-to-number formatter
 export function parseValue(valueStr) {
-  return parseFloat(valueStr.replace(/[^0-9.-]+/g, ""));
+  return parseFloat(valueStr.replace(/[^0-9.-]+/g, ''));
 }
 
 // A new account only has transactions from the current month.
 export function currentMonthName() {
-  return new Date().toLocaleString("en-US", { month: "long" });
+  return new Date().toLocaleString('en-US', { month: 'long' });
 }
 
 export function formatMoney(amount) {

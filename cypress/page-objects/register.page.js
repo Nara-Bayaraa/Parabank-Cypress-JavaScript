@@ -45,19 +45,20 @@ class RegisterPage {
   get lastNameRequiredText() {
     return cy.get('[id="customer.lastName.errors"]');
   }
-// after register
+  // after register
   get welcomeText() {
     return cy.get('[class="title"]');
   }
   get successfullyRegisterText() {
-    return cy.get("div#rightPanel p");
+    return cy.get('div#rightPanel p');
   }
-  
-  get welcomeMessageText() {
-   return cy.get('div#leftPanel b')
-  }
-get allRegisterFieldsErrorMessages() {return cy.get('[class="error"]')}
 
+  get welcomeMessageText() {
+    return cy.get('div#leftPanel b');
+  }
+  get allRegisterFieldsErrorMessages() {
+    return cy.get('[class="error"]');
+  }
 
   typeFirstName(firstName) {
     if (firstName && firstName.length > 0) {
@@ -151,30 +152,30 @@ get allRegisterFieldsErrorMessages() {return cy.get('[class="error"]')}
   }
 
   verifyUserAlreadyExistMessageIsVisible(expectedMessage) {
-    this.usernameExistErrorText.should("be.visible").and("contain.text", expectedMessage);
+    this.usernameExistErrorText.should('be.visible').and('contain.text', expectedMessage);
   }
 
   verifyFirstNameRequiredMessageIsVisible(expectedText) {
-    this.firstNameRequiredText.should("be.visible").and("contain.text", expectedText);
+    this.firstNameRequiredText.should('be.visible').and('contain.text', expectedText);
   }
 
   verifyLastNameRequiredMessageIsVisible(expectedText) {
-    this.lastNameRequiredText.should("be.visible").and("contain.text", expectedText);
+    this.lastNameRequiredText.should('be.visible').and('contain.text', expectedText);
   }
 
-    verifyWelcomeMessageIsVisible(expectedText) {
-    this.welcomeText.should("be.visible").and("contain.text", expectedText);
+  verifyWelcomeMessageIsVisible(expectedText) {
+    this.welcomeText.should('be.visible').and('contain.text', expectedText);
   }
 
   verifyAccountSuccessfullyCreatedMessageIsVisible(expectedText) {
-    this.successfullyRegisterText.should("be.visible").and("contain.text", expectedText);
+    this.successfullyRegisterText.should('be.visible').and('contain.text', expectedText);
   }
-   verifyErrorMessages(expectedMessages){
+  verifyErrorMessages(expectedMessages) {
     this.allRegisterFieldsErrorMessages
-    .should('have.length', expectedMessages.length)
-    .each(($el, index) => {
-       expect($el.text().trim()).to.equal(expectedMessages[index]);
-    })
-   }
+      .should('have.length', expectedMessages.length)
+      .each(($el, index) => {
+        expect($el.text().trim()).to.equal(expectedMessages[index]);
+      });
+  }
 }
 export default new RegisterPage();

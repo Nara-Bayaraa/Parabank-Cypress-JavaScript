@@ -1,13 +1,13 @@
-import HomePage from "../../../page-objects/home.page";
+import HomePage from '../../../page-objects/home.page';
 
-describe("Login Functionality - Positive Test Cases", () => {
+describe('Login Functionality - Positive Test Cases', () => {
   let username;
   let password;
 
   before(() => {
     cy.registerUserWithRetry(5);
 
-    cy.get("@registeredUser").then((user) => {
+    cy.get('@registeredUser').then((user) => {
       username = user.username;
       password = user.password;
       cy.logoutUser();
@@ -15,10 +15,10 @@ describe("Login Functionality - Positive Test Cases", () => {
   });
 
   beforeEach(() => {
-    cy.visit("/");
+    cy.visit('/');
   });
 
-  it("[LOGIN-001] Verify successful login after registration with valid credentials", () => {
+  it('[LOGIN-001] Verify successful login after registration with valid credentials', () => {
     cy.log(`username ${username}`);
     HomePage.typeUserName(username);
     HomePage.typePassword(password);

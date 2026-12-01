@@ -15,9 +15,9 @@ describe('Accounts API', () => {
         cy.log('Account Details:', JSON.stringify(response.body));
       });
     });
-});
+  });
 
-     context('Negative Test Cases', () => {
+  context('Negative Test Cases', () => {
     it('should return an error for invalid account ID', () => {
       const invalidAccountId = 999999;
 
@@ -33,4 +33,3 @@ describe('Accounts API', () => {
     });
   });
 });
-

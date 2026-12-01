@@ -1,16 +1,16 @@
 class FindTransactionsPage {
   get findTransactionsTitle() {
-    return cy.contains("Find Transactions");
+    return cy.contains('Find Transactions');
   }
 
   get accountDropdown() {
-    return cy.get("#accountId");
+    return cy.get('#accountId');
   }
   get findTransactionByDate() {
     return cy.get('[id="transactionDate"]');
   }
   get findByAmountField() {
-    return cy.get("#amount");
+    return cy.get('#amount');
   }
   get findTransactionByDateButton() {
     return cy.get('[id="findByDate"]');
@@ -19,15 +19,15 @@ class FindTransactionsPage {
     return cy.get('[id="findByAmount"]');
   }
   get transactionResultsAmount() {
-    return cy.get("#transactionTable tbody tr td:nth-child(4)");
+    return cy.get('#transactionTable tbody tr td:nth-child(4)');
   }
 
   get transactionRows() {
-  return cy.get('#transactionTable tbody tr');
-}
+    return cy.get('#transactionTable tbody tr');
+  }
 
   verifyFindTransactionTitleIsVisible() {
-    this.findTransactionsTitle.should("be.visible");
+    this.findTransactionsTitle.should('be.visible');
   }
   enterDate(expectedDate) {
     this.findTransactionByDate.type(expectedDate);
@@ -47,25 +47,25 @@ class FindTransactionsPage {
 
   // Check for "Funds Transfer Sent" in Debit column
   verifyDebitAmountForDescription(description, expectedAmount) {
-    cy.get("#transactionTable tbody tr")
+    cy.get('#transactionTable tbody tr')
       .eq(0)
       .within(() => {
         cy.contains(description);
-        cy.get("td").eq(2).should("contain", expectedAmount); // Debit column
+        cy.get('td').eq(2).should('contain', expectedAmount); // Debit column
       });
   }
   // Check for "Funds Transfer Received" in Credit column
   verifyCreditAmountForDescription(description, expectedAmount) {
-    cy.get("#transactionTable tbody tr")
+    cy.get('#transactionTable tbody tr')
       .eq(1)
       .within(() => {
         cy.contains(description);
-        cy.get("td").eq(3).should("contain", expectedAmount); // Credit column
+        cy.get('td').eq(3).should('contain', expectedAmount); // Credit column
       });
   }
 
-  verifyTranscactionRows(expectedRows){
-    this.transactionRows.should('have.length',expectedRows)
+  verifyTranscactionRows(expectedRows) {
+    this.transactionRows.should('have.length', expectedRows);
   }
 }
 

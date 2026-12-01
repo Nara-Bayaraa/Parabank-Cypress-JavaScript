@@ -1,9 +1,9 @@
-import { faker } from "@faker-js/faker";
+import { faker } from '@faker-js/faker';
 
 export const generateUserRegistrationData = () => {
-  const password = faker.internet.password(); 
+  const password = faker.internet.password();
   //const unique = `${faker.person.firstName().toLowerCase()}_${faker.string.uuid().slice(0, 8)}`;
- const unique = `${faker.person.firstName()}_${Date.now()}`;
+  const unique = `${faker.person.firstName()}_${Date.now()}`;
   return {
     firstName: faker.person.firstName(),
     lastName: faker.person.lastName(),
@@ -15,14 +15,12 @@ export const generateUserRegistrationData = () => {
     ssn: faker.string.numeric(9),
     username: `${unique}`,
     password,
-    confirmPassword: password, 
+    confirmPassword: password,
   };
 };
 
-
-
 export function generateBillPaymentsData() {
-const accountNumber = faker.number.int({ min: 10000, max: 99999 });
+  const accountNumber = faker.number.int({ min: 10000, max: 99999 });
   const amount = faker.number.int({ min: 10, max: 50 }); // Generates integer between 10-50
 
   return {
@@ -34,6 +32,6 @@ const accountNumber = faker.number.int({ min: 10000, max: 99999 });
     phoneNumber: `${faker.string.numeric(3)}-${faker.string.numeric(3)}-${faker.string.numeric(4)}`,
     accountNumber,
     verifyAccountNumber: accountNumber,
-    amount
+    amount,
   };
 }

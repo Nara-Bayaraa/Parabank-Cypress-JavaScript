@@ -2,10 +2,7 @@ import AccountDetailsPage from '../../../page-objects/account-details.page';
 import AccountOpenedConfirmationPage from '../../../page-objects/account-opened-confirmation.page';
 import AccountServicesMenuPage from '../../../page-objects/account-services-menu.page';
 import OpenNewAccountPage from '../../../page-objects/open-new-account.page';
-import {
-  currentMonthName,
-  formatMoney,
-} from '../../../support/helpers/data-formatters';
+import { currentMonthName, formatMoney } from '../../../support/helpers/data-formatters';
 
 describe('Open New Checking Account Functionality', () => {
   let username, password;

@@ -1,9 +1,8 @@
-import RegisterPage from "../../page-objects/register.page";
-import { generateUserRegistrationData } from "../helpers/generate-data";
+import RegisterPage from '../../page-objects/register.page';
+import { generateUserRegistrationData } from '../helpers/generate-data';
 
-
-Cypress.Commands.add("registerUser", (overrides = {}) => {
-    cy.visit("/register.htm");
+Cypress.Commands.add('registerUser', (overrides = {}) => {
+  cy.visit('/register.htm');
   const registerData = { ...generateUserRegistrationData(), ...overrides };
   RegisterPage.typeFirstName(registerData.firstName);
   RegisterPage.typeLastName(registerData.lastName);
@@ -17,9 +16,7 @@ Cypress.Commands.add("registerUser", (overrides = {}) => {
   RegisterPage.typePassword(registerData.password);
   RegisterPage.typeConfirmPassword(registerData.confirmPassword);
   RegisterPage.clickRegisterButton();
-   
 });
-
 
 // ParaBank sometimes rejects a new, unique username or keeps the form
 // open, so any failed attempt is retried with fresh data.
@@ -36,7 +33,9 @@ Cypress.Commands.add('registerUserWithRetry', (maxRetries = 5) => {
         return;
       }
       if (text.includes('Performing security verification')) {
-        throw new Error('Cloudflare bot check blocked registration. Wait 20-30 minutes and run again.');
+        throw new Error(
+          'Cloudflare bot check blocked registration. Wait 20-30 minutes and run again.'
+        );
       }
       if (attempt >= maxRetries) {
         throw new Error(`Registration failed after ${maxRetries} attempts.`);

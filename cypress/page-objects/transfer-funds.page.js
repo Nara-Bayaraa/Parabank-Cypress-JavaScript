@@ -28,20 +28,20 @@ class TransferFundsPage {
   }
 
   get confirmationMessageTitle() {
-    return cy.contains("Transfer Complete!");
+    return cy.contains('Transfer Complete!');
   }
   get amountResult() {
-    return cy.get("#amountResult");
+    return cy.get('#amountResult');
   }
   get fromAccountIdResult() {
-    return cy.get("#fromAccountIdResult");
+    return cy.get('#fromAccountIdResult');
   }
   get toAccountIdResult() {
-    return cy.get("#toAccountIdResult");
+    return cy.get('#toAccountIdResult');
   }
 
   verifyTransferFundsTitleIsVisible() {
-    this.transferFundsTitle.should("be.visible");
+    this.transferFundsTitle.should('be.visible');
   }
   enterAmount(amount) {
     this.amountInput.clear().type(amount);
@@ -59,24 +59,19 @@ class TransferFundsPage {
     this.transferButton.click();
   }
 
-  verifyTransferConfirmation({
-    expectedMessage,
-    enteringAmount,
-    fromAccount,
-    toAccount,
-  }) {
-    this.confirmationMessageTitle.should("have.text", expectedMessage);
-    this.amountResult.should("have.text", `$${enteringAmount}`);
-    this.fromAccountIdResult.should("be.visible").and("contain.text", fromAccount);
-    this.toAccountIdResult.should("be.visible").and("contain.text", toAccount);
-    cy.contains("See Account Activity for more details.").should("be.visible");
+  verifyTransferConfirmation({ expectedMessage, enteringAmount, fromAccount, toAccount }) {
+    this.confirmationMessageTitle.should('have.text', expectedMessage);
+    this.amountResult.should('have.text', `$${enteringAmount}`);
+    this.fromAccountIdResult.should('be.visible').and('contain.text', fromAccount);
+    this.toAccountIdResult.should('be.visible').and('contain.text', toAccount);
+    cy.contains('See Account Activity for more details.').should('be.visible');
   }
 
   selectFromAccountByIndex(index = 0) {
     return this.fromAccountDropdown
-      .find("option")
+      .find('option')
       .eq(index)
-      .invoke("val")
+      .invoke('val')
       .then((accountNumber) => {
         this.selectFromAccount(accountNumber);
         return cy.wrap(accountNumber);
@@ -85,9 +80,9 @@ class TransferFundsPage {
 
   selectToAccountByIndex(index = 0) {
     return this.toAccountDropdown
-      .find("option")
+      .find('option')
       .eq(index)
-      .invoke("val")
+      .invoke('val')
       .then((accountNumber) => {
         this.selectToAccount(accountNumber);
         return cy.wrap(accountNumber);
@@ -98,18 +93,16 @@ class TransferFundsPage {
     this.verifyTransferFundsTitleIsVisible();
     this.enterAmount(amount);
 
-    return this.selectFromAccountByIndex(fromIndex).then(
-      (fromAccountNumber) => {
-        return this.selectToAccountByIndex(toIndex).then((toAccountNumber) => {
-          this.clickTransferButton();
-          return cy.wrap({
-            fromAccount: fromAccountNumber,
-            toAccount: toAccountNumber,
-            amount,
-          });
+    return this.selectFromAccountByIndex(fromIndex).then((fromAccountNumber) => {
+      return this.selectToAccountByIndex(toIndex).then((toAccountNumber) => {
+        this.clickTransferButton();
+        return cy.wrap({
+          fromAccount: fromAccountNumber,
+          toAccount: toAccountNumber,
+          amount,
         });
-      }
-    );
+      });
+    });
   }
 }
 

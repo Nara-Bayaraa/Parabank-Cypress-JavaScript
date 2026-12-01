@@ -1,23 +1,26 @@
-import HomePage from "../../page-objects/home.page";
+import HomePage from '../../page-objects/home.page';
 
 // UI login with session caching
 Cypress.Commands.add('uiLogin', (username = 'john', password = 'demo') => {
-  cy.session([username, password], () => {
-      cy.visit("/index.htm");
-    HomePage.typeUserName(username);
-    HomePage.typePassword(password); 
-    HomePage.clickLoginButton();
-}, {
-  validate() {
-    cy.request('/overview.htm').its('body').should('include', 'Log Out');
-  },
-});
-  cy.visit("/overview.htm");
+  cy.session(
+    [username, password],
+    () => {
+      cy.visit('/index.htm');
+      HomePage.typeUserName(username);
+      HomePage.typePassword(password);
+      HomePage.clickLoginButton();
+    },
+    {
+      validate() {
+        cy.request('/overview.htm').its('body').should('include', 'Log Out');
+      },
+    }
+  );
+  cy.visit('/overview.htm');
 });
 
-
-Cypress.Commands.add("loginUser", (username, password) => {
-  cy.visit("/index.htm");
+Cypress.Commands.add('loginUser', (username, password) => {
+  cy.visit('/index.htm');
   HomePage.typeUserName(username);
   HomePage.typePassword(password);
   HomePage.clickLoginButton();
@@ -28,7 +31,7 @@ Cypress.Commands.add('logoutUser', () => {
   cy.contains('Log Out').should('be.visible').click();
 });
 
-// API login 
+// API login
 Cypress.Commands.add('apiLogin', (username = 'john', password = 'demo') => {
   cy.api({
     method: 'POST',
@@ -39,4 +42,3 @@ Cypress.Commands.add('apiLogin', (username = 'john', password = 'demo') => {
     expect(status).to.eq(200);
   });
 });
-

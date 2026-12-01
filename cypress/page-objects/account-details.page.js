@@ -3,16 +3,16 @@ class AccountDetailsPage {
     return cy.xpath("//h1[text()='Account Details']");
   }
   get accountNumber() {
-    return cy.get("#accountId");
+    return cy.get('#accountId');
   }
   get accountType() {
-    return cy.contains("Account Type:").next();
+    return cy.contains('Account Type:').next();
   }
   get accountBalance() {
-    return cy.contains("Balance:").next();
+    return cy.contains('Balance:').next();
   }
   get availableBalance() {
-    return cy.contains("Available:").next();
+    return cy.contains('Available:').next();
   }
   get accountActivityTitle() {
     return cy.xpath("//h1[text()='Account Activity']");
@@ -39,25 +39,27 @@ class AccountDetailsPage {
     return cy.get('[id="noTransactions"]');
   }
 
-   get transactionRows() { 
-    return cy.get('#transactionTable tbody tr'); 
+  get transactionRows() {
+    return cy.get('#transactionTable tbody tr');
   }
 
-
   getAccountNumber() {
-    return this.accountNumber.invoke("text").should("match", /\d+/).then((text) => text.trim());
+    return this.accountNumber
+      .invoke('text')
+      .should('match', /\d+/)
+      .then((text) => text.trim());
   }
 
   getBalancesAndAvailableAmount() {
     return cy
-      .contains("Balance:")
+      .contains('Balance:')
       .next()
-      .invoke("text")
+      .invoke('text')
       .then((balanceText) => {
         return cy
-          .contains("Available:")
+          .contains('Available:')
           .next()
-          .invoke("text")
+          .invoke('text')
           .then((availableText) => {
             return {
               balance: balanceText.trim(),
@@ -73,20 +75,20 @@ class AccountDetailsPage {
     expectedBalance = null,
     expectedAvailable = null
   ) {
-    this.accountDetailsTitle.should("be.visible");
-    this.accountNumber.should("contain.text", expectedAccountNumber);
-    this.accountType.should("contain.text", expectedAccountType);
+    this.accountDetailsTitle.should('be.visible');
+    this.accountNumber.should('contain.text', expectedAccountNumber);
+    this.accountType.should('contain.text', expectedAccountType);
     //balance
     if (expectedBalance !== null) {
-      this.accountBalance.should("contain.text", expectedBalance);
+      this.accountBalance.should('contain.text', expectedBalance);
     } else {
-      this.accountBalance.invoke("text").should("match", /^\$\d+(\.\d{2})?$/);
+      this.accountBalance.invoke('text').should('match', /^\$\d+(\.\d{2})?$/);
     }
     //available
     if (expectedAvailable !== null) {
-      this.availableBalance.should("contain.text", expectedAvailable);
+      this.availableBalance.should('contain.text', expectedAvailable);
     } else {
-      this.availableBalance.invoke("text").should("match", /^\$\d+(\.\d{2})?$/);
+      this.availableBalance.invoke('text').should('match', /^\$\d+(\.\d{2})?$/);
     }
   }
 
@@ -96,7 +98,7 @@ class AccountDetailsPage {
 
   getTransactionTableValues(rowIndex = 0) {
     return this.getTransactionRow(rowIndex)
-      .find("td")
+      .find('td')
       .then(($tds) => {
         const date = $tds.eq(0).text().trim();
         const description = $tds.eq(1).text().trim();
@@ -115,17 +117,12 @@ class AccountDetailsPage {
     this.goButton.click();
   }
 
-  verifyFilteredResults({
-    shouldExist = true,
-    expectedDescription = " ",
-    expectedAmount = " ",
-  }) {
+  verifyFilteredResults({ shouldExist = true, expectedDescription = ' ', expectedAmount = ' ' }) {
     if (shouldExist) {
-      this.transactionTable.contains(expectedDescription).should("exist");
-      if (expectedAmount)
-        this.transactionTable.contains(expectedAmount).should("exist");
+      this.transactionTable.contains(expectedDescription).should('exist');
+      if (expectedAmount) this.transactionTable.contains(expectedAmount).should('exist');
     } else {
-      this.noTransactionsFoundText.should("be.visible");
+      this.noTransactionsFoundText.should('be.visible');
     }
   }
 
@@ -134,59 +131,55 @@ class AccountDetailsPage {
     rowIndex = 0,
     expectedDate,
     expectedDescription,
-    expectedDebitAmount = "",
-    expectedCreditAmount = "",
+    expectedDebitAmount = '',
+    expectedCreditAmount = '',
   }) {
     if (shouldExist) {
       // A row hidden by the filter still holds its text, so check it is visible.
-      cy.get("#transactionTable tbody tr")
+      cy.get('#transactionTable tbody tr')
         .eq(rowIndex)
-        .should("be.visible")
+        .should('be.visible')
         .within(() => {
           // Date
-          if (expectedDate)
-            cy.get("td").eq(0).should("contain.text", expectedDate);
+          if (expectedDate) cy.get('td').eq(0).should('contain.text', expectedDate);
           // Description
-          if (expectedDescription)
-            cy.get("td").eq(1).should("contain.text", expectedDescription);
+          if (expectedDescription) cy.get('td').eq(1).should('contain.text', expectedDescription);
           // Debit Amount
-          if (expectedCreditAmount || expectedDebitAmount.trim() !== "") {
-            cy.get("td").eq(2).should("contain.text", expectedDebitAmount);
+          if (expectedCreditAmount || expectedDebitAmount.trim() !== '') {
+            cy.get('td').eq(2).should('contain.text', expectedDebitAmount);
           } else {
-            cy.get("td").eq(2).should("be.empty");
+            cy.get('td').eq(2).should('be.empty');
           }
           // Credit Amount
-          if (expectedDebitAmount || expectedCreditAmount.trim() !== "") {
-            cy.get("td").eq(3).should("contain.text", expectedCreditAmount);
+          if (expectedDebitAmount || expectedCreditAmount.trim() !== '') {
+            cy.get('td').eq(3).should('contain.text', expectedCreditAmount);
           } else {
-            cy.get("td").eq(3).should("be.empty");
+            cy.get('td').eq(3).should('be.empty');
           }
         });
     } else {
-      this.noTransactionsFoundText.should("be.visible");
+      this.noTransactionsFoundText.should('be.visible');
     }
   }
 
   verifyNoTransactionsFoundTextIsDisplayed() {
-    this.noTransactionsFoundText.should("have.text", "No transactions found.");
+    this.noTransactionsFoundText.should('have.text', 'No transactions found.');
   }
 
   verifyAccountNumberUrl(expectedAccountNumber) {
-    cy.url().should("include", `/activity.htm?id=${expectedAccountNumber}`);
+    cy.url().should('include', `/activity.htm?id=${expectedAccountNumber}`);
   }
-
 
   // Return a Cypress chainable of all dates as an array
   getAllDates() {
-    return this.transactionRows
-      .then(($rows) => {
-        const dates = [];
-        $rows.each((i, row) => {
-          const date = Cypress.$(row).find('td').eq(0).text().trim();
-          dates.push(date);
-        });
-        return dates;
+    return this.transactionRows.then(($rows) => {
+      const dates = [];
+      $rows.each((i, row) => {
+        const date = Cypress.$(row).find('td').eq(0).text().trim();
+        dates.push(date);
       });
+      return dates;
+    });
   }
 }
 export default new AccountDetailsPage();

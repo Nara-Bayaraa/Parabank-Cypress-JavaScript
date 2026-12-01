@@ -1,22 +1,22 @@
-import AccountServicesMenuPage from "../../../page-objects/account-services-menu.page";
-import BillPaymentServicePage from "../../../page-objects/bill-payment-service-page";
-import { generateBillPaymentsData } from "../../../support/helpers/generate-data";
+import AccountServicesMenuPage from '../../../page-objects/account-services-menu.page';
+import BillPaymentServicePage from '../../../page-objects/bill-payment-service-page';
+import { generateBillPaymentsData } from '../../../support/helpers/generate-data';
 
-describe("Bill Payment Functionality Positive Test Cases", () => {
+describe('Bill Payment Functionality Positive Test Cases', () => {
   let fromAccount;
   let message;
 
   before(() => {
-    cy.fixture("ui-test-data/messages.json").then((data) => {
+    cy.fixture('ui-test-data/messages.json').then((data) => {
       message = data;
     });
   });
-  
+
   beforeEach(() => {
     cy.uiLogin();
   });
 
-  it("[PAYMENT-001] Verify paying bill to recipient account and sees a confirmation", () => {
+  it('[PAYMENT-001] Verify paying bill to recipient account and sees a confirmation', () => {
     AccountServicesMenuPage.clickPayBillLink();
     BillPaymentServicePage.verifyBillPaymentServiceTitleIsVisible();
 
@@ -28,9 +28,7 @@ describe("Bill Payment Functionality Positive Test Cases", () => {
     BillPaymentServicePage.typeZipCode(billPayData.zipCode);
     BillPaymentServicePage.typePhoneNumber(billPayData.phoneNumber);
     BillPaymentServicePage.typeAccountNumber(billPayData.accountNumber);
-    BillPaymentServicePage.typeVerifyAccountNumber(
-      billPayData.verifyAccountNumber
-    );
+    BillPaymentServicePage.typeVerifyAccountNumber(billPayData.verifyAccountNumber);
     BillPaymentServicePage.typeAmount(billPayData.amount);
 
     BillPaymentServicePage.selectFromAccountByIndex(0).then((toAcc) => {
