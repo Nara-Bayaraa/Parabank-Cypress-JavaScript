@@ -101,7 +101,7 @@ cypress/
 
 ## How to run
 
-**Prerequisites:** Node.js 20 or higher, npm 9 or higher, Google Chrome installed.
+**Prerequisites:** Node.js 20 or higher, npm 9 or higher.
 
 Clone the repo:
 
@@ -131,19 +131,19 @@ npm run cy:run
 Run only UI tests:
 
 ```bash
-npx cypress run --spec "cypress/e2e/UI/**/*.cy.js" --browser chrome
+npx cypress run --spec "cypress/e2e/UI/**/*.cy.js"
 ```
 
 Run only API tests:
 
 ```bash
-npx cypress run --spec "cypress/e2e/Api/**/*.cy.js" --browser chrome
+npx cypress run --spec "cypress/e2e/Api/**/*.cy.js"
 ```
 
 Run a specific test file:
 
 ```bash
-npx cypress run --spec "cypress/e2e/UI/login/login.positive.cy.js" --browser chrome
+npx cypress run --spec "cypress/e2e/UI/login/login.positive.cy.js"
 ```
 
 ## Reports
@@ -204,6 +204,7 @@ This suite runs against the public ParaBank demo. Other users share and reset th
 - **Shared public server.** Registration sometimes reports "This username already exists" for a new unique username, and Cloudflare shows a bot check after many runs. Next step: run ParaBank locally in Docker and point `baseUrl` and `apiUrl` at it through an environment setting.
 - **Loan API returns an internal error (seen 2026-11-30).** The server's loan provider is set to Web Service, and `POST /requestLoan` returns an HTML error page even for valid data. `api-request-loan.cy.js` fails until the server recovers.
 - **Loan response keys.** The same test expects exactly 4 response keys. Older runs also returned `message`. Once the endpoint works again, I'll check when `message` appears before choosing between `include.all.keys` and changing the test data.
+- **Chrome 158 crashes Cypress 14.4.1** between specs with "* is not a valid URL". `npm run cy:run` and CI use the bundled Electron browser until Cypress is upgraded.
 - **CI** runs the full suite against the public server, so a red build can come from the server, not the code.
 
 ### Test design
