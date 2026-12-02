@@ -25,7 +25,7 @@ I built this framework to demonstrate full stack QA automation skills on a real 
 ## Skills demonstrated
 
 - End to end UI automation with Cypress
-- REST API automation with full CRUD coverage
+- REST API automation with GET and POST coverage across accounts, customers, transactions, loans and positions
 - JSON schema validation using AJV for the positions API
 - UI values verified against the REST API
 - Page Object Model with 12 page objects
