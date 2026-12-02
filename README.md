@@ -22,7 +22,8 @@ I built this framework to demonstrate full stack QA automation skills on a real 
 | cypress-plugin-api | 2.11 | API request UI rendering |
 | cypress-wait-until | 3.0 | Advanced async waiting |
 | cypress-xpath | 2.0 | XPath selector support |
-| Mochawesome | latest | HTML test reporting |
+| Mochawesome | 8.1 | HTML test reporting |
+| GitHub Actions | ubuntu-latest | CI on every push and pull request |
 
 ## Skills demonstrated
 
@@ -234,13 +235,3 @@ Nara Bayaraa, QA Automation Engineer based in Chicago, IL
 ## License
 
 This project is for portfolio and educational purposes.
-
-## Note
-
-Parabank is a publicly available demo application by Parasoft. Tests run against the live instance at `parabank.parasoft.com`. Test availability depends on the external server.
-
----
-
-**Happy Testing! 🚀**
-
----
