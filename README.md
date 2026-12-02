@@ -1,5 +1,7 @@
 # Parabank Cypress JavaScript Test Suite
 
+[![CI](https://github.com/Nara-Bayaraa/Parabank-Cypress-JavaScript/actions/workflows/ci.yml/badge.svg)](https://github.com/Nara-Bayaraa/Parabank-Cypress-JavaScript/actions/workflows/ci.yml)
+
 Full stack test automation for the [Parabank](https://parabank.parasoft.com/parabank/) demo banking application. Covers both UI end to end flows and REST API endpoints, built with Cypress 14, JavaScript, the Page Object Model, and AJV JSON schema validation.
 
 Live application under test: https://parabank.parasoft.com/parabank/
